@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Master - Curso Completo Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos personalizados para el curso */
+        :root {
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --dark: #1f2937;
+            --light: #f8fafc;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .shadow-custom {
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-editor {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+
+        .live-preview {
+            transition: all 0.3s ease;
+        }
+
+        /* Animaciones personalizadas */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* Scroll personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-wind text-3xl"></i>
+                    <h1 class="text-3xl font-bold">Tailwind Master</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="bg-white/20 px-3 py-1 rounded-full text-sm">Curso Interactivo</span>
+                    <button class="bg-white text-blue-600 px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+                        <i class="fas fa-play mr-2"></i>Empezar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Sidebar de Navegación -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 sticky top-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Contenido del Curso</h2>
+                    
+                    <!-- Módulos del curso -->
+                    <div class="space-y-2">
+                        <!-- Módulo 1 -->
+                        <div class="border-l-4 border-blue-500 bg-blue-50 pl-4 py-2">
+                            <h3 class="font-semibold text-blue-700">Módulo 1: Fundamentos</h3>
+                            <div class="mt-2 space-y-1">
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-blue-100 text-blue-600 font-medium" data-lesson="1">
+                                    <i class="fas fa-play-circle mr-2"></i>Introducción a Tailwind
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-blue-100 text-gray-600" data-lesson="2">
+                                    <i class="far fa-circle mr-2"></i>Espaciado (Margin & Padding)
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-blue-100 text-gray-600" data-lesson="3">
+                                    <i class="far fa-circle mr-2"></i>Colores y Fondos
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-blue-100 text-gray-600" data-lesson="4">
+                                    <i class="far fa-circle mr-2"></i>Tipografía y Texto
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 2 -->
+                        <div class="border-l-4 border-purple-500 pl-4 py-2">
+                            <h3 class="font-semibold text-purple-700">Módulo 2: Layout</h3>
+                            <div class="mt-2 space-y-1">
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-purple-100 text-gray-600" data-lesson="5">
+                                    <i class="far fa-circle mr-2"></i>Flexbox
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-purple-100 text-gray-600" data-lesson="6">
+                                    <i class="far fa-circle mr-2"></i>CSS Grid
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-purple-100 text-gray-600" data-lesson="7">
+                                    <i class="far fa-circle mr-2"></i>Posicionamiento
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 3 -->
+                        <div class="border-l-4 border-cyan-500 pl-4 py-2">
+                            <h3 class="font-semibold text-cyan-700">Módulo 3: Componentes</h3>
+                            <div class="mt-2 space-y-1">
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-cyan-100 text-gray-600" data-lesson="8">
+                                    <i class="far fa-circle mr-2"></i>Bordes y Border Radius
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-cyan-100 text-gray-600" data-lesson="9">
+                                    <i class="far fa-circle mr-2"></i>Sombras y Efectos
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-cyan-100 text-gray-600" data-lesson="10">
+                                    <i class="far fa-circle mr-2"></i>Responsive Design
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Módulo 4 -->
+                        <div class="border-l-4 border-green-500 pl-4 py-2">
+                            <h3 class="font-semibold text-green-700">Módulo 4: Avanzado</h3>
+                            <div class="mt-2 space-y-1">
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-green-100 text-gray-600" data-lesson="11">
+                                    <i class="far fa-circle mr-2"></i>Animaciones
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-green-100 text-gray-600" data-lesson="12">
+                                    <i class="far fa-circle mr-2"></i>Personalización
+                                </button>
+                                <button class="lesson-btn w-full text-left px-2 py-1 rounded hover:bg-green-100 text-gray-600" data-lesson="13">
+                                    <i class="far fa-circle mr-2"></i>Proyecto Final
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progreso -->
+                    <div class="mt-8 p-4 bg-gray-100 rounded-lg">
+                        <h3 class="font-semibold text-gray-700 mb-2">Tu Progreso</h3>
+                        <div class="w-full bg-gray-300 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full w-1/12" id="progressBar"></div>
+                        </div>
+                        <p class="text-sm text-gray-600 mt-2"><span id="progressText">1</span> de 13 lecciones completadas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido Principal -->
+            <div class="lg:col-span-3">
+                <!-- Lección Actual -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-8 animate-slide-in">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Módulo 1: Fundamentos</span>
+                            <h2 class="text-2xl font-bold text-gray-800 mt-2" id="lessonTitle">Introducción a Tailwind CSS</h2>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-200 transition" id="prevBtn">
+                                <i class="fas fa-arrow-left mr-2"></i>Anterior
+                            </button>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 transition" id="nextBtn">
+                                Siguiente<i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Explicación -->
+                    <div class="prose max-w-none mb-8" id="lessonContent">
+                        <p class="text-gray-600 text-lg mb-4">
+                            Tailwind CSS es un framework de CSS utility-first que te permite construir diseños personalizados directamente en tu HTML.
+                        </p>
+                        
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fas fa-lightbulb text-yellow-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-yellow-700">
+                                        <strong>Concepto clave:</strong> En Tailwind, usamos clases utilitarias en lugar de escribir CSS personalizado.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ventajas de Tailwind:</h3>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
+                            <li>Desarrollo más rápido sin cambiar entre archivos</li>
+                            <li>Diseños consistentes y responsive</li>
+                            <li>Personalización completa</li>
+                            <li>Bundle pequeño con PurgeCSS</li>
+                        </ul>
+                    </div>
+
+                    <!-- Editor de Código Interactivo -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Practica con el Editor</h3>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Editor -->
+                            <div class="bg-gray-900 rounded-lg overflow-hidden shadow-custom">
+                                <div class="bg-gray-800 px-4 py-2 flex justify-between items-center">
+                                    <span class="text-gray-300 font-medium">tailwind-practice.html</span>
+                                    <button class="bg-green-500 text-white px-3 py-1 rounded text-sm font-medium hover:bg-green-600 transition" id="runCode">
+                                        <i class="fas fa-play mr-1"></i> Ejecutar
+                                    </button>
+                                </div>
+                                <textarea id="codeEditor" class="w-full h-80 bg-gray-900 text-green-400 p-4 code-editor resize-none focus:outline-none" spellcheck="false">
+<!-- Escribe tu código HTML con clases de Tailwind aquí -->
+<div class="min-h-screen bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center p-8">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full transform hover:scale-105 transition duration-300">
+        <div class="text-center mb-6">
+            <i class="fas fa-star text-yellow-400 text-4xl mb-4"></i>
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">¡Bienvenido!</h1>
+            <p class="text-gray-600">Aprende Tailwind CSS de forma interactiva</p>
+        </div>
+        
+        <div class="space-y-4">
+            <div class="flex items-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span class="text-blue-700">Editor de código en tiempo real</span>
+            </div>
+            
+            <div class="flex items-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span class="text-purple-700">Ejemplos prácticos</span>
+            </div>
+            
+            <div class="flex items-center p-4 bg-green-50 rounded-lg border border-green-200">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span class="text-green-700">Resultados inmediatos</span>
+            </div>
+        </div>
+        
+        <button class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 rounded-lg font-semibold mt-6 hover:from-blue-600 hover:to-purple-700 transition duration-300">
+            Comenzar a Aprender
+        </button>
+    </div>
+</div>
+                                </textarea>
+                            </div>
+
+                            <!-- Vista Previa -->
+                            <div class="bg-white border-2 border-dashed border-gray-300 rounded-lg overflow-hidden">
+                                <div class="bg-gray-100 px-4 py-2 border-b border-gray-300">
+                                    <span class="text-gray-700 font-medium">Vista Previa</span>
+                                </div>
+                                <div id="livePreview" class="h-80 overflow-auto p-4 live-preview">
+                                    <!-- La vista previa se actualizará aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejemplos de Código -->
+                    <div id="codeExamples">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">Ejemplos de Clases Tailwind</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <!-- Ejemplo 1 -->
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-700 mb-2">Espaciado</h4>
+                                <div class="bg-gray-800 text-green-400 p-3 rounded text-sm font-mono mb-2">
+                                    m-4 p-4 mx-auto
+                                </div>
+                                <p class="text-gray-600 text-sm">Margin, padding y centrado horizontal</p>
+                            </div>
+
+                            <!-- Ejemplo 2 -->
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-700 mb-2">Colores</h4>
+                                <div class="bg-gray-800 text-green-400 p-3 rounded text-sm font-mono mb-2">
+                                    bg-blue-500 text-white hover:bg-blue-600
+                                </div>
+                                <p class="text-gray-600 text-sm">Fondos, texto y estados hover</p>
+                            </div>
+
+                            <!-- Ejemplo 3 -->
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-700 mb-2">Flexbox</h4>
+                                <div class="bg-gray-800 text-green-400 p-3 rounded text-sm font-mono mb-2">
+                                    flex justify-center items-center
+                                </div>
+                                <p class="text-gray-600 text-sm">Contenedores flex y alineación</p>
+                            </div>
+
+                            <!-- Ejemplo 4 -->
+                            <div class="bg-gray-100 rounded-lg p-4">
+                                <h4 class="font-semibold text-gray-700 mb-2">Responsive</h4>
+                                <div class="bg-gray-800 text-green-400 p-3 rounded text-sm font-mono mb-2">
+                                    grid grid-cols-1 md:grid-cols-2
+                                </div>
+                                <p class="text-gray-600 text-sm">Diseños adaptables a diferentes pantallas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información Adicional -->
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl shadow-lg p-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">¿Listo para dominar Tailwind CSS?</h3>
+                            <p class="opacity-90">Sigue las lecciones en orden y practica con cada ejemplo.</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold" id="currentLesson">1/13</div>
+                            <div class="text-sm opacity-80">Lecciones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firma -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="font-bold text-2xl mb-2" style="font-family: 'Arial Black', sans-serif; font-weight: 900; color: white; letter-spacing: 1px;">
+                Abner
+            </div>
+            <p class="text-gray-400">Curso Completo de Tailwind CSS - Desde Cero hasta Experto</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos del curso
+        const lessons = [
+            {
+                id: 1,
+                title: "Introducción a Tailwind CSS",
+                module: "Módulo 1: Fundamentos",
+                content: `
+                    <p class="text-gray-600 text-lg mb-4">
+                        Tailwind CSS es un framework de CSS utility-first que te permite construir diseños personalizados directamente en tu HTML.
+                    </p>
+                    
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-lightbulb text-yellow-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-yellow-700">
+                                    <strong>Concepto clave:</strong> En Tailwind, usamos clases utilitarias en lugar de escribir CSS personalizado.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Ventajas de Tailwind:</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
+                        <li>Desarrollo más rápido sin cambiar entre archivos</li>
+                        <li>Diseños consistentes y responsive</li>
+                        <li>Personalización completa</li>
+                        <li>Bundle pequeño con PurgeCSS</li>
+                    </ul>
+                `,
+                code: `
+<div class="min-h-screen bg-gradient-to-br from-blue-400 to-purple-600 flex items-center justify-center p-8">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-4">¡Hola Tailwind!</h1>
+        <p class="text-gray-600 text-center mb-6">Tu primera tarjeta con Tailwind CSS</p>
+        <button class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition">
+            Comenzar
+        </button>
+    </div>
+</div>
+                `
+            },
+            {
+                id: 2,
+                title: "Espaciado (Margin & Padding)",
+                module: "Módulo 1: Fundamentos", 
+                content: `
+                    <p class="text-gray-600 text-lg mb-4">
+                        El espaciado es fundamental en el diseño. Tailwind ofrece un sistema completo para margins y paddings.
+                    </p>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Sistema de Espaciado:</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
+                        <li><code class="bg-gray-100 px-1 rounded">m-4</code> - Margin de 1rem en todos los lados</li>
+                        <li><code class="bg-gray-100 px-1 rounded">p-4</code> - Padding de 1rem en todos los lados</li>
+                        <li><code class="bg-gray-100 px-1 rounded">mx-auto</code> - Centrado horizontal</li>
+                        <li><code class="bg-gray-100 px-1 rounded">mt-8</code> - Margin top de 2rem</li>
+                        <li><code class="bg-gray-100 px-1 rounded">px-4</code> - Padding izquierdo y derecho</li>
+                    </ul>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6">
+                        <p class="text-blue-700">
+                            <strong>Tip:</strong> Los números van de 0.5 a 96 (0.5=0.125rem, 1=0.25rem, 2=0.5rem, 4=1rem, etc.)
+                        </p>
+                    </div>
+                `,
+                code: `
+<div class="min-h-screen bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto space-y-6">
+        <!-- Ejemplos de margin -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Ejemplos de Margin</h2>
+            <div class="space-y-4">
+                <div class="m-4 p-4 bg-blue-100 border-l-4 border-blue-500">
+                    <code>m-4 p-4</code> - Margin y padding en todos los lados
+                </div>
+                <div class="mx-auto p-4 bg-green-100 border-l-4 border-green-500 max-w-md">
+                    <code>mx-auto</code> - Centrado horizontal
+                </div>
+                <div class="mt-8 mb-4 p-4 bg-purple-100 border-l-4 border-purple-500">
+                    <code>mt-8 mb-4</code> - Margin top y bottom diferentes
+                </div>
+            </div>
+        </div>
+
+        <!-- Ejemplos de padding -->
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Ejemplos de Padding</h2>
+            <div class="space-y-4">
+                <div class="p-2 bg-yellow-100 border-l-4 border-yellow-500">
+                    <code>p-2</code> - Padding pequeño
+                </div>
+                <div class="p-8 bg-red-100 border-l-4 border-red-500">
+                    <code>p-8</code> - Padding grande
+                </div>
+                <div class="px-4 py-2 bg-indigo-100 border-l-4 border-indigo-500">
+                    <code>px-4 py-2</code> - Padding horizontal y vertical
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                `
+            },
+            {
+                id: 3,
+                title: "Colores y Fondos",
+                module: "Módulo 1: Fundamentos",
+                content: `
+                    <p class="text-gray-600 text-lg mb-4">
+                        Tailwind incluye una paleta de colores extensa y utilidades para fondos y gradientes.
+                    </p>
+
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Sistema de Colores:</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2 mb-6">
+                        <li><code class="bg-gray-100 px-1 rounded">bg-blue-500</code> - Fondo azul</li>
+                        <li><code class="bg-gray-100 px-1 rounded">text-gray-800</code> - Texto gris oscuro</li>
+                        <li><code class="bg-gray-100 px-1 rounded">border-red-300</code> - Borde rojo claro</li>
+                        <li><code class="bg-gray-100 px-1 rounded">hover:bg-blue-600</code> - Efecto hover</li>
+                        <li><code class="bg-gray-100 px-1 rounded">bg-gradient-to-r</code> - Gradientes</li>
+                    </ul>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="h-20 bg-blue-500 rounded-lg flex items-center justify-center text-white font-semibold">blue-500</div>
+                        <div class="h-20 bg-green-500 rounded-lg flex items-center justify-center text-white font-semibold">green-500</div>
+                        <div class="h-20 bg-purple-500 rounded-lg flex items-center justify-center text-white font-semibold">purple-500</div>
+                        <div class="h-20 bg-pink-500 rounded-lg flex items-center justify-center text-white font-semibold">pink-500</div>
+                    </div>
+                `,
+                code: `
+<div class="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-600 p-8">
+    <div class="max-w-4xl mx-auto space-y-6">
+        <!-- Tarjetas de colores -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="w-12 h-12 bg-blue-500 rounded-lg mb-4"></div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Azul</h3>
+                <p class="text-gray-600">bg-blue-500 text-white</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="w-12 h-12 bg-green-500 rounded-lg mb-4"></div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Verde</h3>
+                <p class="text-gray-600">bg-green-500 text-white</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="w-12 h-12 bg-red-500 rounded-lg mb-4"></div>
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Rojo</h3>
+                <p class="text-gray-600">bg-red-500 text-white</p>
+            </div>
+        </div>
+
+        <!-- Botones con diferentes colores -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Botones de Colores</h3>
+            <div class="flex flex-wrap gap-4">
+                <button class="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">
+                    Primary
+                </button>
+                <button class="bg-green-500 text-white px-6 py-2 rounded-lg hover:bg-green-600 transition">
+                    Success
+                </button>
+                <button class="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 transition">
+                    Danger
+                </button>
+                <button class="bg-yellow-500 text-white px-6 py-2 rounded-lg hover:bg-yellow-600 transition">
+                    Warning
+                </button>
+            </div>
+        </div>
+
+        <!-- Gradientes -->
+        <div class="bg-gradient-to-r from-blue-400 to-purple-500 p-8 rounded-xl text-white text-center">
+            <h3 class="text-2xl font-bold mb-2">Gradientes Hermosos</h3>
+            <p>bg-gradient-to-r from-blue-400 to-purple-500</p>
+        </div>
+    </div>
+</div>
+                `
+            }
+        ];
+
+        // Estado actual
+        let currentLesson = 1;
+
+        // Elementos DOM
+        const lessonTitle = document.getElementById('lessonTitle');
+        const lessonContent = document.getElementById('lessonContent');
+        const codeEditor = document.getElementById('codeEditor');
+        const livePreview = document.getElementById('livePreview');
+        const runCodeBtn = document.getElementById('runCode');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const lessonBtns = document.querySelectorAll('.lesson-btn');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const currentLessonSpan = document.getElementById('currentLesson');
+
+        // Función para cargar una lección
+        function loadLesson(lessonId) {
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            // Actualizar UI
+            lessonTitle.textContent = lesson.title;
+            lessonContent.innerHTML = lesson.content;
+            codeEditor.value = lesson.code;
+            currentLesson = lessonId;
+            currentLessonSpan.textContent = `${lessonId}/${lessons.length}`;
+
+            // Actualizar progreso
+            const progress = (lessonId / lessons.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = lessonId;
+
+            // Actualizar botones de navegación
+            prevBtn.disabled = lessonId === 1;
+            nextBtn.disabled = lessonId === lessons.length;
+
+            // Actualizar botones de lecciones
+            lessonBtns.forEach(btn => {
+                const btnLessonId = parseInt(btn.getAttribute('data-lesson'));
+                btn.classList.remove('text-blue-600', 'font-medium');
+                btn.querySelector('i').className = 'far fa-circle mr-2';
+                
+                if (btnLessonId === lessonId) {
+                    btn.classList.add('text-blue-600', 'font-medium');
+                    btn.querySelector('i').className = 'fas fa-play-circle mr-2';
+                }
+            });
+
+            // Ejecutar código inicial
+            updatePreview();
+        }
+
+        // Función para actualizar la vista previa
+        function updatePreview() {
+            livePreview.innerHTML = codeEditor.value;
+        }
+
+        // Event Listeners
+        runCodeBtn.addEventListener('click', updatePreview);
+
+        codeEditor.addEventListener('input', function() {
+            // Opcional: Actualizar en tiempo real mientras escribes
+            // updatePreview();
+        });
+
+        prevBtn.addEventListener('click', function() {
+            if (currentLesson > 1) {
+                loadLesson(currentLesson - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', function() {
+            if (currentLesson < lessons.length) {
+                loadLesson(currentLesson + 1);
+            }
+        });
+
+        lessonBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lessonId = parseInt(this.getAttribute('data-lesson'));
+                loadLesson(lessonId);
+            });
+        });
+
+        // Inicializar
+        loadLesson(1);
+    </script>
+</body>
+  </html>
